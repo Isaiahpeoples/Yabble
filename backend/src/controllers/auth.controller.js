@@ -1,7 +1,9 @@
-import { generateToken } from "../lib/utils.js";
+import { generateToken, serializeUser } from "../lib/utils.js";
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import cloudinary from "../lib/cloudinary.js";
+
+const DEMO_EMAIL = "demouser@test.com";
 
 export const signup = async (req, res) => {
   const { fullName, email, password } = req.body;
@@ -27,20 +29,10 @@ export const signup = async (req, res) => {
       password: hashedPassword,
     });
 
-    if (newUser) {
-      // generate jwt token here
-      generateToken(newUser._id, res);
-      await newUser.save();
+    generateToken(newUser._id, res);
+    await newUser.save();
 
-      res.status(201).json({
-        _id: newUser._id,
-        fullName: newUser.fullName,
-        email: newUser.email,
-        profilePic: newUser.profilePic,
-      });
-    } else {
-      res.status(400).json({ message: "Invalid user data" });
-    }
+    res.status(201).json(serializeUser(newUser));
   } catch (error) {
     console.log("Error in signup controller", error.message);
     res.status(500).json({ message: "Internal Server Error" });
@@ -63,14 +55,25 @@ export const login = async (req, res) => {
 
     generateToken(user._id, res);
 
-    res.status(200).json({
-      _id: user._id,
-      fullName: user.fullName,
-      email: user.email,
-      profilePic: user.profilePic,
-    });
+    res.status(200).json(serializeUser(user));
   } catch (error) {
     console.log("Error in login controller", error.message);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+};
+
+export const demoLogin = async (req, res) => {
+  try {
+    const user = await User.findOne({ email: DEMO_EMAIL });
+
+    if (!user) {
+      return res.status(404).json({ message: "Demo account is unavailable" });
+    }
+
+    generateToken(user._id, res);
+    res.status(200).json(serializeUser(user));
+  } catch (error) {
+    console.log("Error in demoLogin controller", error.message);
     res.status(500).json({ message: "Internal Server Error" });
   }
 };
@@ -87,21 +90,30 @@ export const logout = (req, res) => {
 
 export const updateProfile = async (req, res) => {
   try {
-    const { profilePic } = req.body;
+    const { profilePic, fullName } = req.body;
     const userId = req.user._id;
+    const updates = {};
 
-    if (!profilePic) {
-      return res.status(400).json({ message: "Profile pic is required" });
+    if (typeof fullName === "string") {
+      const trimmedName = fullName.trim();
+      if (!trimmedName) {
+        return res.status(400).json({ message: "Full name is required" });
+      }
+      updates.fullName = trimmedName;
     }
 
-    const uploadResponse = await cloudinary.uploader.upload(profilePic);
-    const updatedUser = await User.findByIdAndUpdate(
-      userId,
-      { profilePic: uploadResponse.secure_url },
-      { new: true }
-    );
+    if (profilePic) {
+      const uploadResponse = await cloudinary.uploader.upload(profilePic);
+      updates.profilePic = uploadResponse.secure_url;
+    }
 
-    res.status(200).json(updatedUser);
+    if (!Object.keys(updates).length) {
+      return res.status(400).json({ message: "No profile changes provided" });
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(userId, updates, { new: true }).select("-password");
+
+    res.status(200).json(serializeUser(updatedUser));
   } catch (error) {
     console.log("error in update profile:", error);
     res.status(500).json({ message: "Internal server error" });
@@ -110,7 +122,7 @@ export const updateProfile = async (req, res) => {
 
 export const checkAuth = (req, res) => {
   try {
-    res.status(200).json(req.user);
+    res.status(200).json(serializeUser(req.user));
   } catch (error) {
     console.log("Error in checkAuth controller", error.message);
     res.status(500).json({ message: "Internal Server Error" });

@@ -8,7 +8,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/version-4.0.0-white.svg)](https://github.com/Isaiahpeoples/Yabble)
+[![Version](https://img.shields.io/badge/version-5.0.0-white.svg)](https://github.com/Isaiahpeoples/Yabble)
 [![Built With](https://img.shields.io/badge/Built_with-MERN_Stack-white)](https://www.mongodb.com/mern-stack)
 [![Socket.io](https://img.shields.io/badge/Realtime-Socket.io-white)](https://socket.io/)
 [![Tailwind CSS](https://img.shields.io/badge/Styled_with-TailwindCSS-white)](https://tailwindcss.com/)
@@ -24,7 +24,7 @@
 
 ## 🗨️ Project Overview
 
-**Yabble** is a modern full-stack chat application featuring real-time messaging, online user indicators, token-based authentication, and reactive UI components. Built with the **MERN stack**, **Socket.io**, **TailwindCSS**, and **DaisyUI**, it delivers a fast, scalable, and elegant communication platform. It is ideal for dynamic conversation or team collaboration tool.
+**Yabble** is a full-stack chat application with real-time messaging, online indicators, image sharing, and JWT authentication. The inbox shows recent conversations, unread counts, and contact search.
 
 <br/>
 
@@ -32,48 +32,61 @@
 
 | Technology     	| Purpose                                                                  	|
 |--------------------|------------------------------------------------------------------------------|
-| **MongoDB**    	| 🗃️ Database for storing messages, users, and sessions.                  	|
-| **Express.js** 	| ⚙️ Backend framework for REST APIs and middleware.                      	|
-| **React**      	| ⚛️ Frontend library for building interactive interfaces.                	|
-| **Node.js**    	| 🔧 Backend runtime for scalable server logic.                            	|
-| **Socket.io**  	| 🔄 Enables real-time, bidirectional communication.                      	|
-| **TailwindCSS**	| 🎨 Utility-first styling for fast, responsive UI.                       	|
-| **DaisyUI**    	| 🧩 UI component library extending Tailwind.                             	|
-| **JWT**        	| 🔐 JSON Web Tokens for secure user authentication.                      	|
-| **Zustand**    	| 🧠 Lightweight state management for global state handling.              	|
+| **MongoDB**    	| Database for users, messages, and conversation state.                   	|
+| **Express.js** 	| REST API for auth, profiles, and messages.                              	|
+| **React**      	| Frontend library for the chat interface.                                	|
+| **Node.js**    	| Backend runtime.                                                        	|
+| **Socket.io**  	| Real-time messages and online presence.                                 	|
+| **TailwindCSS**	| Utility-first styling.                                                  	|
+| **DaisyUI**    	| UI components and themes.                                               	|
+| **JWT**        	| Cookie-based authentication.                                            	|
+| **Zustand**    	| Client state for auth, chat, and theme.                                 	|
+| **Cloudinary** 	| Profile photo and chat image uploads.                                   	|
 
 <br/>
 
 ## 📑 Key Features
 
-- 🔐 **Authentication & Authorization** — Secure login via JWT tokens.
-- 💬 **Real-time Messaging** — Live message exchange with instant updates.
-- 👥 **Online Status** — See who's online in real-time.
-- 🧠 **State Management** — Efficient client state with Zustand.
-- 🛠️ **Robust Error Handling** — Handles and logs API/client-side errors gracefully.
+- 🔐 **Authentication** — Sign up, sign in, and a one-click Demo User login.
+- 💬 **Real-time messaging** — Live updates, image attachments, and date-grouped history.
+- 👥 **Inbox** — Contact search, last-message previews, unread counts, and online status.
+- 📱 **Responsive chat** — Contact list on small screens, then a full-width conversation view.
+- 🖼️ **Profiles** — Update your photo and display name.
+- 🎨 **Themes** — Light, dark, sunset, night, forest, and luxury.
 
 <br/>
 
 ## 📸 Screenshot
 
-![Yabble  Screenshot](https://online-project-images.s3.us-east-2.amazonaws.com/yabble/Yabble-1.png)
+![Yabble Screenshot](https://online-project-images.s3.us-east-2.amazonaws.com/yabble/Yabble-1.png)
 
 <br/>
 
-## 🔧 Installation & Setup 🔧
+## 🧪 Try the demo
+
+1. Open the [live demo](https://yabble-production.up.railway.app/).
+2. Click **Demo User** under Sign in.
+3. Open a conversation, send a message, and try search, themes, and the profile page.
+
+You can also sign in manually with `demouser@test.com` / `test12345`.
+
+<br/>
+
+## 🔧 Installation & Setup
 
 1. **Clone the repository**:
 ```bash
 git clone https://github.com/Isaiahpeoples/Yabble.git
-cd nextjs-store
+cd Yabble
 ```
 
 2. **Install dependencies**:
 ```bash
-npm install
+npm install --prefix backend
+npm install --prefix frontend
 ```
 
-3. **Environment variables: Configure the .env file with the following keys**:
+3. **Copy `backend/.env.example` to `backend/.env` and fill in the values**:
 ```bash
 MONGODB_URI=...
 PORT=5001
@@ -84,30 +97,28 @@ CLOUDINARY_API_KEY=...
 CLOUDINARY_API_SECRET=...
 
 NODE_ENV=development
+CLIENT_URL=http://localhost:5173
 ```
 
-4. **Start the development server**:
+4. **Seed demo users and conversations**:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run seed
 ```
+
+5. **Start the backend and frontend in separate terminals**:
+```bash
+npm run dev:backend
+npm run dev:frontend
+```
+
+The app runs at [http://localhost:5173](http://localhost:5173).
 
 <br/>
 
-## 📂 Project Structure 📂
+## 📂 Project Structure
 
-- **/backend: Node.js + Express API for user, message, and auth handling**
-
-- **/frontend: React client with Zustand state and Socket.io integration**
-
-- **/components: UI elements, forms, and shared modules**
-
-- **/public: Static assets (e.g. icons, fonts, logos)**
+- **/backend** — Express API, Socket.io, MongoDB models, and seed data
+- **/frontend** — React client with Zustand, Tailwind, and DaisyUI
 
 <br/>
 
