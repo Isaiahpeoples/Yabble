@@ -113,6 +113,8 @@ npm run dev:frontend
 
 The app runs at [http://localhost:5173](http://localhost:5173).
 
+For Railway, keep the service root at the repository root so the frontend can be built and served by the backend. Set `NODE_ENV=production` and `CLIENT_URL` to the public Railway URL.
+
 <br/>
 
 ## 📂 Project Structure
