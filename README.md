@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://online-project-images.s3.us-east-2.amazonaws.com/yabble/Yabble.svg" height="55%" width="55%" alt="Yabble Logo"/>
+</p>
+
 <div align="center" id="toc">
   <ul style="list-style: none">
 	<summary>
@@ -8,7 +12,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/version-5.0.0-white.svg)](https://github.com/Isaiahpeoples/Yabble)
+[![Version](https://img.shields.io/badge/version-6.0.0-white.svg)](https://github.com/Isaiahpeoples/Yabble)
 [![Built With](https://img.shields.io/badge/Built_with-MERN_Stack-white)](https://www.mongodb.com/mern-stack)
 [![Socket.io](https://img.shields.io/badge/Realtime-Socket.io-white)](https://socket.io/)
 [![Tailwind CSS](https://img.shields.io/badge/Styled_with-TailwindCSS-white)](https://tailwindcss.com/)
